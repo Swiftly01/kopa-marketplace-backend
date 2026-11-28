@@ -84,7 +84,6 @@ export class NotificationService {
       })
       .orderBy('notification.created_at', 'DESC');
 
-
     qb.andWhere('notification.channel = :channel', {
       channel: query.channel ?? NotificationChannel.PUSH,
     });

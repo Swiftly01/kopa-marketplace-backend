@@ -12,12 +12,14 @@ import { AdminUserController } from './controllers/admin-user.controller';
 import { Product } from '../products/entities/product.entity';
 import { LodgeModule } from '../lodges/lodge.module';
 import { AdminDashboardService } from './services/admin-dashboard.service';
+import { SellerExportModule } from './seller-export/seller-export.module';
 
 @Module({
   imports: [
     TypeOrmModule.forFeature([User, SellerOnboardingProgress, Product]),
     PaginationModule,
     LodgeModule,
+    SellerExportModule,
   ],
   providers: [
     AdminDashboardService,
