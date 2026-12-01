@@ -5,8 +5,15 @@ import {
   IsString,
   IsUUID,
   Length,
+  Matches,
+  MaxLength,
   Min,
 } from 'class-validator';
+import {
+  CATEGORY_ICON_FORMAT_MESSAGE,
+  CATEGORY_ICON_MAX_LENGTH,
+  CATEGORY_ICON_PATTERN,
+} from '../constants/category-icon.constants';
 
 /**
  * CREATE CATEGORY
@@ -26,6 +33,8 @@ export class CreateCategoryDto {
 
   @IsString()
   @IsOptional()
+  @MaxLength(CATEGORY_ICON_MAX_LENGTH)
+  @Matches(CATEGORY_ICON_PATTERN, { message: CATEGORY_ICON_FORMAT_MESSAGE })
   icon?: string;
 
   @IsUUID()

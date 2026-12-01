@@ -8,6 +8,7 @@ import {
   OneToMany,
 } from 'typeorm';
 import { Product } from '../../products/entities/product.entity';
+import { CATEGORY_ICON_MAX_LENGTH } from '../constants/category-icon.constants';
 
 @Entity('categories')
 @Index(['code'], { unique: true })
@@ -42,10 +43,8 @@ export class Category {
   @Column({ type: 'varchar', length: 300, nullable: true })
   description!: string | null;
 
-  /**
-   * Icon or emoji for UI
-   */
-  @Column({ type: 'varchar', length: 50, nullable: true })
+  // icon reference for the UI: "pack:IconName", "image:<url>" or an old bare key / emoji
+  @Column({ type: 'varchar', length: CATEGORY_ICON_MAX_LENGTH, nullable: true })
   icon!: string | null;
 
   @OneToMany(() => Product, (product) => product.category)

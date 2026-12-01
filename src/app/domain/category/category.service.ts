@@ -9,6 +9,7 @@ import { InjectRepository } from '@nestjs/typeorm';
 import { Category } from './entities/category.entity';
 import { IsNull, Repository } from 'typeorm';
 import { CreateCategoryDto } from './dtos/create-category.dto';
+import { UpdateCategoryDto } from './dtos/update-category.dto';
 import { AppLogger } from '../../logger/logger.service';
 import slugify from 'slugify';
 import { Product } from '../products/entities/product.entity';
@@ -150,7 +151,7 @@ export class CategoryService {
    */
   async updateCategory(
     id: string,
-    updateDto: Partial<CreateCategoryDto>,
+    updateDto: UpdateCategoryDto,
     adminId: string,
   ): Promise<Category> {
     const category = await this.getCategoryById(id);

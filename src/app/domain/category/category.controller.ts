@@ -21,6 +21,7 @@ import { AppLogger } from '../../logger/logger.service';
 import { CategoryService } from './category.service';
 import { CategoryQueryDto } from './dtos/category-query.dto';
 import { CreateCategoryDto } from './dtos/create-category.dto';
+import { UpdateCategoryDto } from './dtos/update-category.dto';
 //import { Roles } from '../../auth/decorators/roles.decorator';
 //import { UserRole } from '../../common/enums/roles-enum';
 
@@ -130,7 +131,7 @@ export class CategoryController {
   @Patch(':id')
   async updateCategory(
     @Param('id') id: string,
-    @Body() dto: Partial<CreateCategoryDto>,
+    @Body() dto: UpdateCategoryDto,
     @CurrentUser() user: JwtUser,
   ) {
     const category = await this.categoryService.updateCategory(
