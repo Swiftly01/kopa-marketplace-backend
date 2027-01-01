@@ -14,6 +14,8 @@ import { RedisModule } from './redis/redis.module';
 import { ScheduleModule } from '@nestjs/schedule';
 import { UploadModule } from './upload/upload.module';
 
+import { CampaignModule } from './campaign/campaign.module';
+
 @Module({
   controllers: [AppController],
   providers: [AppService],
@@ -27,6 +29,7 @@ import { UploadModule } from './upload/upload.module';
     CommonModule,
     EmailModule,
     NotificationModule,
+    CampaignModule,
     RedisModule,
     UploadModule,
   ],
